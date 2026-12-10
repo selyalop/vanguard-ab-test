@@ -1,0 +1,10 @@
+{
+  "original_rows": 70609,
+  "rows_without_group": 20109,
+  "duplicate_assigned_rows_removed": 0,
+  "assigned_clients": 50500,
+  "control_clients": 23532,
+  "test_clients": 26968,
+  "assigned_clients_without_demographics": 12,
+  "clients_in_partial_merge": 50500
+}
