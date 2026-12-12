@@ -6,5 +6,11 @@
   "control_clients": 23532,
   "test_clients": 26968,
   "assigned_clients_without_demographics": 12,
-  "clients_in_partial_merge": 50500
+  "clients_in_partial_merge": 50500,
+  "original_web_events": 744641,
+  "web_events_without_experiment_group": 427406,
+  "assigned_events_in_final_merge": 317235,
+  "assigned_clients_with_events": 50500,
+  "assigned_events_without_demographics": 100,
+  "assigned_clients_without_demographics_with_events": 12
 }
