@@ -61,14 +61,14 @@ Test completa más el proceso, pero hace retroceder a más visitas. **Son result
 - [ ] Test: umbral de coste-efectividad (5 %)
 - [ ] Tests adicionales: edad, antigüedad, género y tiempo
 - [ ] Evaluación: balance de la aleatorización
-- [ ] Evaluación: duración del experimento y datos adicionales necesarios
+- [x] Evaluación: duración del experimento y datos adicionales necesarios
 - [ ] Tableau: dashboard con filtros demográficos
 - [ ] Publicar en Tableau Public
 - [ ] Funciones en `src/*.py`
 - [ ] README completo: faltan los enlaces de Tableau y slides
 - [ ] Slides en Google Slides
 - [ ] Ensayo de la presentación (10 min)
-- [ ] Bonus: potencia y tamaño del efecto
+- [x] Bonus: potencia y tamaño del efecto
 - [ ] Bonus: Streamlit
 - [ ] Bonus: KPI en SQL (MySQL)
 
@@ -80,11 +80,13 @@ data/clean/                    Datos limpios
 notebooks/01_cleaning_demo     Limpieza de datos demográficos
 notebooks/02_eda_clients       Perfil y comportamiento de clientes
 notebooks/03_kpis              KPI con tablas, gráficos y conclusiones
+notebooks/04_evaluacion        Duración, datos que faltan, tamaño del efecto y potencia
 src/cleaning.py                Limpieza demográfica
 src/web_cleaning.py            Unión y limpieza de los datos web
 src/maritza_cleaning.py        Limpieza del experimento y merge final
 src/eda.py                     Funciones del EDA
 src/kpis.py                    Funciones de los KPI
+src/evaluation.py              Funciones de evaluación, tamaño del efecto y potencia
 ```
 
 ## Cómo reproducirlo
@@ -92,7 +94,7 @@ src/kpis.py                    Funciones de los KPI
 Requisitos: Python 3.10 o superior.
 
 ```
-pip install pandas matplotlib jupyter
+pip install pandas matplotlib jupyter scipy statsmodels
 ```
 
 Los comandos se ejecutan desde la raíz del repositorio, en este orden:
@@ -106,7 +108,7 @@ Los comandos se ejecutan desde la raíz del repositorio, en este orden:
    ```
    python src/maritza_cleaning.py --experiment data/raw/df_final_experiment_clients.txt --demo data/clean/demo_clean.csv --web data/clean/web_clean.csv --out-dir data/clean
    ```
-4. Ejecuta `notebooks/02_eda_clients.ipynb` y `notebooks/03_kpis.ipynb`.
+4. Ejecuta `notebooks/02_eda_clients.ipynb`, `notebooks/03_kpis.ipynb` y `notebooks/04_evaluacion.ipynb`.
 
 `data/clean/web_clean.csv` no está en GitHub porque pesa 60 MB; se genera en el paso 2.
 
