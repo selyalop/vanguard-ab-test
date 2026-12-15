@@ -6,7 +6,7 @@ Periodo de los datos: del 15/03/2017 al 20/06/2017.
 
 **Equipo:** Alejandro, Celia y Maritza.
 
-## Estado actual (12/12/2026)
+## Estado actual (15/12/2026)
 
 | Fase | Estado |
 |---|---|
@@ -14,9 +14,9 @@ Periodo de los datos: del 15/03/2017 al 20/06/2017.
 | Limpieza de datos y merge | Hecho |
 | EDA de clientes | Hecho |
 | KPI | Hecho |
-| Tests de hipótesis | Pendiente |
-| Evaluación del experimento | Pendiente |
-| Tableau | Pendiente |
+| Tests de hipótesis | Hecho |
+| Evaluación del experimento | Hecho |
+| Tableau | Aplazado (acordado con los profesores) |
 | Entrega y presentación | En curso |
 
 ### Datos tras la limpieza
@@ -38,7 +38,7 @@ Periodo de los datos: del 15/03/2017 al 20/06/2017.
 | Mediana en `step_2` | 64 s | 61 s |
 | Mediana en `step_3` | 72 s | 57 s |
 
-Test completa más el proceso, pero hace retroceder a más visitas. **Son resultados descriptivos: todavía no hay ningún test estadístico**, así que no se puede afirmar que las diferencias sean significativas.
+Test completa más el proceso, pero hace retroceder a más visitas. Son resultados descriptivos; los contrastes de hipótesis están en la sección siguiente.
 
 **Definiciones**
 
@@ -47,9 +47,22 @@ Test completa más el proceso, pero hace retroceder a más visitas. **Son result
 - **Retroceso:** un paso anterior al previo dentro de la misma visita. Los empates de segundo no cuentan.
 - **Tiempo por paso:** segundos hasta el siguiente evento de la visita. Se excluyen intervalos de más de 30 minutos (0,12 %).
 
+## Contrastes de hipótesis y evaluación
+
+Unidad de análisis: el **cliente**, porque la interfaz se asignó por cliente. Nivel de significación: α = 0,05.
+
+| Pregunta | Prueba | Resultado |
+|---|---|---|
+| ¿Test completa más que Control? | z-test de dos proporciones, unilateral | Sí: 67,1 % frente a 63,8 %, +3,35 puntos (IC 95 %: 2,5 a 4,2; p ≈ 10⁻¹⁵) |
+| ¿La mejora supera el umbral de 5 puntos porcentuales? | z-test con margen, unilateral | No: la mejora observada es de 3,35 puntos |
+| ¿Se repartieron los clientes al 50/50? | Chi-cuadrado de bondad de ajuste | No: 53,4 % Test y 46,6 % Control (p ≈ 10⁻⁵²). Ya venía así en los datos originales |
+| ¿Tienen la misma edad los dos grupos? | t de Welch | Diferencia significativa (p = 0,016) pero irrelevante: 4 meses |
+
+Los grupos son comparables en edad, antigüedad, saldo, cuentas, logons y género, aunque tengan distinto tamaño. La duración fue suficiente (bastaban 14 días de los 98). El efecto es pequeño (h de Cohen = 0,07) y parece bajar con el tiempo.
+
 ## Cosas a tener en cuenta
 
-- **Umbral del 5 %:** la mejora es de 5,8 puntos por visita (12 % relativo) y de 3,4 puntos por cliente (5,3 % relativo). Falta acordar la unidad y si el 5 % es en puntos o relativo.
+- **Umbral del 5 %:** el equipo lo interpreta como 5 puntos porcentuales y por cliente. Con otras interpretaciones cambia: la mejora es de 5,8 puntos por visita (12 % relativo) y de 3,4 puntos por cliente (5,3 % relativo).
 - **Visitas sin `start`:** 4,0 % en Control y 10,7 % en Test. Si se cuentan sus `confirm`, el completion rate pasa a 52,0 % y 65,6 %.
 - **`logons` y `calls`:** `logons = calls + 3` en el 96,7 % de los clientes.
 - **Menores:** hay 62 clientes con menos de 18 años.
@@ -57,15 +70,15 @@ Test completa más el proceso, pero hace retroceder a más visitas. **Son result
 
 ## Qué queda
 
-- [ ] Test: completion rate Control vs Test
-- [ ] Test: umbral de coste-efectividad (5 %)
-- [ ] Tests adicionales: edad, antigüedad, género y tiempo
-- [ ] Evaluación: balance de la aleatorización
+- [x] Test: completion rate Control vs Test
+- [x] Test: umbral de coste-efectividad (5 %)
+- [x] Test adicional: edad de Test frente a Control
+- [x] Evaluación: balance de la aleatorización
 - [x] Evaluación: duración del experimento y datos adicionales necesarios
-- [ ] Tableau: dashboard con filtros demográficos
-- [ ] Publicar en Tableau Public
-- [ ] Funciones en `src/*.py`
-- [ ] README completo: faltan los enlaces de Tableau y slides
+- [ ] Tableau: dashboard con filtros demográficos (aplazado)
+- [ ] Publicar en Tableau Public (aplazado)
+- [x] Funciones en `src/*.py`
+- [ ] README completo: falta el enlace de las slides
 - [ ] Slides en Google Slides
 - [ ] Ensayo de la presentación (10 min)
 - [x] Bonus: potencia y tamaño del efecto
@@ -75,18 +88,21 @@ Test completa más el proceso, pero hace retroceder a más visitas. **Son result
 ## Estructura
 
 ```
-data/raw/                      Datos originales (no se modifican)
-data/clean/                    Datos limpios
-notebooks/01_cleaning_demo     Limpieza de datos demográficos
-notebooks/02_eda_clients       Perfil y comportamiento de clientes
-notebooks/03_kpis              KPI con tablas, gráficos y conclusiones
-notebooks/04_evaluacion        Duración, datos que faltan, tamaño del efecto y potencia
-src/cleaning.py                Limpieza demográfica
-src/web_cleaning.py            Unión y limpieza de los datos web
-src/maritza_cleaning.py        Limpieza del experimento y merge final
-src/eda.py                     Funciones del EDA
-src/kpis.py                    Funciones de los KPI
-src/evaluation.py              Funciones de evaluación, tamaño del efecto y potencia
+data/raw/                              Datos originales (no se modifican)
+data/clean/                            Datos limpios
+notebooks/01_cleaning_demo             Limpieza de datos demográficos
+notebooks/02_eda_clients               Perfil y comportamiento de clientes
+notebooks/03_kpis                      KPI con tablas, gráficos y conclusiones
+notebooks/04_experiment_balance        Equilibrio de los grupos y contraste de edad
+notebooks/05_hypothesis_tests_maritza  Contrastes de la tasa de finalización y del umbral
+notebooks/06_evaluacion                Duración, datos que faltan, tamaño del efecto y potencia
+src/cleaning.py                        Limpieza demográfica
+src/web_cleaning.py                    Unión y limpieza de los datos web
+src/maritza_cleaning.py                Limpieza del experimento y merge final
+src/eda.py                             Funciones del EDA
+src/kpis.py                            Funciones de los KPI
+src/hypothesis_tests.py                Funciones de los contrastes de hipótesis
+src/evaluation.py                      Funciones de evaluación, tamaño del efecto y potencia
 ```
 
 ## Cómo reproducirlo
@@ -108,7 +124,7 @@ Los comandos se ejecutan desde la raíz del repositorio, en este orden:
    ```
    python src/maritza_cleaning.py --experiment data/raw/df_final_experiment_clients.txt --demo data/clean/demo_clean.csv --web data/clean/web_clean.csv --out-dir data/clean
    ```
-4. Ejecuta `notebooks/02_eda_clients.ipynb`, `notebooks/03_kpis.ipynb` y `notebooks/04_evaluacion.ipynb`.
+4. Ejecuta los notebooks del `02_` al `06_`, en orden.
 
 `data/clean/web_clean.csv` no está en GitHub porque pesa 60 MB; se genera en el paso 2.
 
